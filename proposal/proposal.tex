@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\urlstyle{same}
+
+\title{Project Proposal: Gesture-Controlled Open-Source Python Game Using Webcam-Based Hand Tracking}
+\author{Student Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Problem Statement}
+This project aims to build a Python mini-game that can be controlled by hand gestures captured from a standard webcam. Instead of keyboard-only input, the player will use a small set of gestures to trigger game actions in real time. To keep the scope manageable, I will build on an open-source Python game rather than creating a full game from scratch. The current target is the MIT-licensed \texttt{chrome-dino-pygame} repository, whose simple actions (jump, duck, restart, and pause) are well suited to gesture control.
+
+This project is useful because it explores a low-cost touchless interaction method using only a webcam. It is also a compact computer vision task that combines real-time hand tracking, gesture recognition, and interactive game control. The main goal is to test whether a lightweight RGB-based pipeline can provide responsive and reliable control for actual gameplay.
+
+\section{Related Work}
+Simon et al.~\cite{Simon2017} showed that accurate hand keypoint detection from RGB images is feasible, providing a foundation for landmark-based interaction. Zhang et al.~\cite{Zhang2020} proposed MediaPipe Hands, a real-time 21-landmark hand tracking system that is efficient enough for consumer devices. Sung et al.~\cite{Sung2021} further demonstrated on-device real-time hand gesture recognition built on top of hand landmarks. For the game side, \texttt{chrome-dino-pygame}~\cite{ChromeDinoRepo} provides a simple open-source baseline that allows this project to focus on gesture-based control rather than game development.
+
+\section{Methodology}
+The system will have four parts: webcam capture, hand landmark extraction, gesture recognition, and game control. First, OpenCV will capture video frames and MediaPipe Hands will detect one hand and estimate 21 landmarks. The landmarks will be normalized to reduce sensitivity to hand size and camera distance.
+
+Next, I will extract simple geometric features such as finger openness and relative landmark positions. A lightweight rule-based classifier will first be used for commands such as \textit{jump}, \textit{duck}, and \textit{restart}. If needed, this can be extended to a small classifier such as k-NN or SVM. To improve stability, the system will use temporal smoothing and debounce logic. Finally, the recognized gestures will be mapped to actions in the Pygame event loop, producing an end-to-end gesture-controlled game.
+
+\section{Evaluation Plan}
+The project will be evaluated using both quantitative and qualitative criteria.
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Recognition performance:} accuracy, precision, recall, and macro-F1 for the target gestures.
+    \item \textbf{Efficiency:} average latency and FPS on a standard laptop.
+    \item \textbf{Control quality:} false trigger rate, missed trigger rate, and average game score compared with keyboard control.
+    \item \textbf{User experience:} whether the controls feel intuitive, responsive, and stable under normal lighting and background changes.
+\end{itemize}
+
+\section{Timeline \& Milestones}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Week 1:} Set up the environment, select the open-source game, and run MediaPipe Hands with webcam input. \textit{Deliverable:} baseline game and hand tracking demo.
+    \item \textbf{Week 2:} Design 3--4 gestures and implement a basic landmark-based gesture recognizer. \textit{Deliverable:} working gesture recognition prototype.
+    \item \textbf{Week 3:} Connect the recognizer to the Pygame game and build the first playable version. \textit{Deliverable:} end-to-end gesture-controlled game.
+    \item \textbf{Week 4:} Improve stability and run experiments on accuracy, latency, FPS, and gameplay performance. \textit{Deliverable:} evaluation results and refined system.
+    \item \textbf{Week 5:} Prepare the final report, slides, and demo video, and polish the code for submission. \textit{Deliverable:} complete final project package.
+\end{itemize}
+
+\bibliographystyle{ieeetr}
+\bibliography{ref}
+
+\end{document}

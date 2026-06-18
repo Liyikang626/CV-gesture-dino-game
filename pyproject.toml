@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gesture-dino"
+version = "0.1.0"
+description = "Webcam hand-gesture controlled Chrome Dino style game."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "mediapipe==0.10.21",
+    "numpy>=1.26,<2",
+    "opencv-python>=4.9,<4.12",
+    "pygame>=2.5,<3",
+]
+
+[project.scripts]
+gesture-dino = "gesture_dino.__main__:main"
+gesture-dino-eval = "gesture_dino.evaluate:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

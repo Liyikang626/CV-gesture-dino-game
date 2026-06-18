@@ -1,0 +1,26 @@
+\begin{thebibliography}{1}
+
+\bibitem{Simon2017}
+T.~Simon, H.~Joo, I.~Matthews, and Y.~Sheikh, ``Hand keypoint detection in
+  single images using multiview bootstrapping,'' in {\em Proceedings of the
+  IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pp.~1145--1153, 2017.
+
+\bibitem{Zhang2020}
+F.~Zhang, V.~Bazarevsky, A.~Vakunov, A.~Tkachenka, G.~Sung, C.-L. Chang, and
+  M.~Grundmann, ``Mediapipe hands: On-device real-time hand tracking,'' {\em
+  arXiv preprint arXiv:2006.10214}, 2020.
+
+\bibitem{Sung2021}
+G.~Sung, K.~Sokal, E.~Uboweja, V.~Bazarevsky, J.~Baccash, E.~G. Bazavan, C.-L.
+  Chang, and M.~Grundmann, ``On-device real-time hand gesture recognition,''
+  2021.
+\newblock Presented at ICCV Workshop on Computer Vision for Augmented and
+  Virtual Reality, 2021.
+
+\bibitem{ChromeDinoRepo}
+J.~Paulo, ``chrome-dino-pygame.''
+  \url{https://github.com/jjpaulo2/chrome-dino-pygame}.
+\newblock GitHub repository, accessed 2026-05-14.
+
+\end{thebibliography}
